@@ -1,0 +1,24 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14313A"/>
+      <stop offset="0.55" stop-color="#0C1920"/>
+      <stop offset="1" stop-color="#060D12"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#24414A" stroke-width="3"/>
+  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#shine)"/>
+  <path d="M198 364 V152 h78 a70 70 0 0 1 0 140 h-78" stroke="url(#mark)" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="338" cy="356" r="27" fill="#F5B84C"/>
+  <circle cx="338" cy="356" r="12" fill="#0C1920" opacity="0.55"/>
+</svg>

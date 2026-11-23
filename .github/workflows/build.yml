@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  release:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-pds && .venv-pds/bin/pip install -r requirements.txt
+      - run: .venv-pds/bin/python -m PyInstaller --clean --distpath build/dist --workpath build/work PDSTheme.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDSTheme-linux
+          path: build/dist/PDSTheme
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv-pds && .venv-pds/Scripts/pip install -r requirements.txt
+      - run: .venv-pds/Scripts/python -m PyInstaller --clean --distpath build/dist --workpath build/work PDSTheme.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PDSTheme-windows
+          path: build/dist/PDSTheme

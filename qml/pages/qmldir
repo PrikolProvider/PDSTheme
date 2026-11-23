@@ -1,0 +1,6 @@
+GeneralPage GeneralPage.qml
+TypographyPage TypographyPage.qml
+ColorsPage ColorsPage.qml
+BackgroundPage BackgroundPage.qml
+ShapePage ShapePage.qml
+EffectsPage EffectsPage.qml
