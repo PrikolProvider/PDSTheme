@@ -42,9 +42,9 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 42
         radius: Theme.radiusField
-        color: Theme.bgSoft
+        color: Theme.surface
         border.width: 1
-        border.color: mouse.containsMouse ? Theme.alpha(Theme.accent, 0.55) : Theme.outline
+        border.color: mouse.containsMouse ? Theme.accent : Theme.outlineSoft
 
         Behavior on border.color { ColorAnimation { duration: Theme.anim } }
 
@@ -101,7 +101,7 @@ ColumnLayout {
 
             background: Rectangle {
                 radius: 14
-                color: Theme.surfaceHigh
+                color: Theme.surfaceAlt
                 border.width: 1
                 border.color: Theme.outline
             }
@@ -120,7 +120,7 @@ ColumnLayout {
                     width: ListView.view.width
                     height: 34
                     radius: 9
-                    color: optMouse.containsMouse ? Theme.alpha(Theme.text, 0.06) : "transparent"
+                    color: optMouse.containsMouse ? Theme.surface : "transparent"
 
                     Behavior on color { ColorAnimation { duration: 120 } }
 

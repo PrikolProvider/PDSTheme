@@ -26,9 +26,9 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: root.fieldHeight
         radius: Theme.radiusField
-        color: Theme.bgSoft
+        color: Theme.surface
         border.width: 1
-        border.color: (single.activeFocus || multi.activeFocus) ? Theme.accent : Theme.outline
+        border.color: (single.activeFocus || multi.activeFocus) ? Theme.accent : Theme.outlineSoft
         clip: true
 
         Behavior on border.color { ColorAnimation { duration: Theme.anim } }
@@ -46,7 +46,7 @@ ColumnLayout {
             color: Theme.text
             font.family: Theme.fontFamily
             font.pixelSize: 12
-            selectionColor: Theme.alpha(Theme.accent, 0.35)
+            selectionColor: Theme.alpha(Theme.accent, 0.3)
             selectedTextColor: Theme.text
             background: null
             onTextEdited: root.text = text
@@ -72,7 +72,7 @@ ColumnLayout {
             font.family: Theme.fontFamily
             font.pixelSize: 12
             wrapMode: TextArea.Wrap
-            selectionColor: Theme.alpha(Theme.accent, 0.35)
+            selectionColor: Theme.alpha(Theme.accent, 0.3)
             selectedTextColor: Theme.text
             background: null
             onTextEdited: root.text = text

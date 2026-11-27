@@ -17,6 +17,37 @@ ScrollView {
         return i18n.text(key)
     }
 
+    function runEntranceAnim() {
+        var cards = [modeCard, solidCard, gradientCard, imageCard, hintCard]
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card && card.visible) {
+                card.opacity = 0
+                card.transform = [{ type: "Translate", y: 20 }]
+            }
+        }
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card && card.visible) {
+                entranceTimers[i].interval = i * 70
+                entranceTimers[i].target = card
+                entranceTimers[i].restart()
+            }
+        }
+    }
+
+    property var entranceTimers: [
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page)
+    ]
+
+    Component.onCompleted: {
+        var timer = Qt.createQmlObject('import QtQuick; Timer { interval: 0; running: true; repeat: false; onTriggered: page.runEntranceAnim() }', page, "deferTimer")
+    }
+
     readonly property var modeModel: [
         { value: "solid", label: t("bg.solid") },
         { value: "gradient", label: t("bg.gradient") },
@@ -34,10 +65,13 @@ ScrollView {
         spacing: 16
 
         Card {
+            id: modeCard
             Layout.fillWidth: true
             title: page.t("bg.modeTitle")
             subtitle: page.t("bg.modeSubtitle")
             icon: "\uf03e"
+            opacity: 1
+            transform: []
 
             Segmented {
                 Layout.fillWidth: true
@@ -83,11 +117,14 @@ ScrollView {
         }
 
         Card {
+            id: solidCard
             Layout.fillWidth: true
             visible: backend.bgType === "solid"
             title: page.t("bg.solidTitle")
             subtitle: page.t("bg.solidSubtitle")
             icon: "\uf1fc"
+            opacity: 1
+            transform: []
 
             ColorField {
                 Layout.fillWidth: true
@@ -98,11 +135,14 @@ ScrollView {
         }
 
         Card {
+            id: gradientCard
             Layout.fillWidth: true
             visible: backend.bgType === "gradient"
             title: page.t("bg.gradientTitle")
             subtitle: page.t("bg.gradientSubtitle")
             icon: "\uf0d0"
+            opacity: 1
+            transform: []
 
             GridLayout {
                 Layout.fillWidth: true
@@ -138,17 +178,20 @@ ScrollView {
         }
 
         Card {
+            id: imageCard
             Layout.fillWidth: true
             visible: backend.bgType === "image"
             title: page.t("bg.imageTitle")
             subtitle: page.t("bg.imageSubtitle")
             icon: "\uf03e"
+            opacity: 1
+            transform: []
 
             Rectangle {
                 Layout.fillWidth: true
                 height: 120
                 radius: 14
-                color: Theme.bgSoft
+                color: Theme.surface
                 border.width: 1
                 border.color: Theme.outline
                 clip: true
@@ -230,9 +273,12 @@ ScrollView {
         }
 
         Card {
+            id: hintCard
             Layout.fillWidth: true
             title: page.t("background.title")
             icon: "\uf05a"
+            opacity: 1
+            transform: []
 
             Text {
                 Layout.fillWidth: true

@@ -1,24 +1,161 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14313A"/>
-      <stop offset="0.55" stop-color="#0C1920"/>
-      <stop offset="1" stop-color="#060D12"/>
+    <!-- Main liquid glass gradient: amber to rose -->
+    <linearGradient id="liquidGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fab387" stop-opacity="0.85"/>
+      <stop offset="25%" stop-color="#f8a07a" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#f58d9c" stop-opacity="0.72"/>
+      <stop offset="75%" stop-color="#f28fad" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#ec7cb3" stop-opacity="0.85"/>
     </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5EEAD4"/>
-      <stop offset="1" stop-color="#14B8A6"/>
+
+    <!-- Deeper liquid core gradient for 3D depth -->
+    <linearGradient id="liquidCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd97a" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#fab387" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#f28fad" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#e87979" stop-opacity="0.9"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.02"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+
+    <!-- Refraction highlight - top edge catch -->
+    <linearGradient id="refractionTop" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="15%" stop-color="#fff8e7" stop-opacity="0.25"/>
+      <stop offset="40%" stop-color="#fab387" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
     </linearGradient>
+
+    <!-- Bottom caustic glow -->
+    <radialGradient id="causticGlow" cx="50%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#fab387" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#f28fad" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner shadow for depth -->
+    <radialGradient id="innerShadow" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="transparent" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#18161a" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#18161a" stop-opacity="0.35"/>
+    </radialGradient>
+
+    <!-- Frosted glass edge highlight -->
+    <linearGradient id="frostedEdge" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#fab387" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Caustic light rays at bottom -->
+    <radialGradient id="causticRays" cx="50%" cy="90%" r="60%">
+      <stop offset="0%" stop-color="#fab387" stop-opacity="0.25"/>
+      <stop offset="25%" stop-color="#f28fad" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Main droplet shape path -->
+    <path id="dropletShape" d="M256 108
+      C256 108, 256 72, 256 72
+      C256 54.3431, 270.343 40, 288 40
+      C305.657 40, 320 54.3431, 320 72
+      C320 72, 320 108, 320 108
+      C320 108, 412 108, 412 224
+      C412 306.569, 345.569 373, 256 373
+      C166.431 373, 100 306.569, 100 224
+      C100 108, 100 108, 100 108
+      C100 54.3431, 114.343 40, 132 40
+      C149.657 40, 164 54.3431, 164 72
+      C164 72, 164 108, 164 108
+      C164 108, 256 108, 256 108 Z" />
+
+    <!-- Inner liquid shape (slightly smaller for glass thickness) -->
+    <path id="innerLiquid" d="M256 122
+      C256 122, 256 84, 256 84
+      C256 68.7764, 268.776 56, 284 56
+      C299.224 56, 312 68.7764, 312 84
+      C312 84, 312 122, 312 122
+      C312 122, 394 122, 394 224
+      C394 294.326, 337.326 351, 256 351
+      C174.674 351, 118 294.326, 118 224
+      C118 122, 118 122, 118 122
+      C118 68.7764, 130.776 56, 146 56
+      C161.224 56, 174 68.7764, 174 84
+      C174 84, 174 122, 174 122
+      C174 122, 256 122, 256 122 Z" />
+
+    <!-- Highlight/reflection shape on top -->
+    <path id="topHighlight" d="M256 96
+      C256 96, 256 70, 256 70
+      C256 58.3431, 265.343 48, 277 48
+      C288.657 48, 298 58.3431, 298 70
+      C298 70, 298 96, 298 96
+      C298 96, 328 96, 328 152
+      C328 184.5, 306.5 210, 256 210
+      C205.5 210, 184 184.5, 184 152
+      C184 96, 184 96, 184 96
+      C184 58.3431, 205.343 48, 217 48
+      C228.657 48, 238 58.3431, 238 70
+      C238 70, 238 96, 238 96
+      C238 96, 256 96, 256 96 Z" />
+
+    <!-- Side highlight for glass thickness -->
+    <path id="sideHighlight" d="M312 84
+      C312 84, 312 122, 312 122
+      C312 122, 394 122, 394 224
+      C394 268, 368 304, 318 328
+      C298 338, 274 344, 256 344
+      C238 344, 214 338, 194 328
+      C144 304, 118 268, 118 224
+      C118 122, 118 122, 118 122
+      C118 84, 146 56, 174 84
+      C188 96, 198 106, 210 114
+      C222 122, 236 128, 250 130
+      C264 132, 278 130, 290 122
+      C302 114, 312 104, 312 84 Z" />
   </defs>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#24414A" stroke-width="3"/>
-  <rect x="28" y="28" width="456" height="456" rx="102" fill="url(#shine)"/>
-  <path d="M198 364 V152 h78 a70 70 0 0 1 0 140 h-78" stroke="url(#mark)" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="338" cy="356" r="27" fill="#F5B84C"/>
-  <circle cx="338" cy="356" r="12" fill="#0C1920" opacity="0.55"/>
+
+  <!-- Main container -->
+  <g>
+    <!-- Outer glass shell -->
+    <use href="#dropletShape" fill="url(#liquidGlass)"/>
+
+    <!-- Inner liquid volume with core gradient -->
+    <use href="#innerLiquid" fill="url(#liquidCore)"/>
+
+    <!-- Inner shadow for depth/volume -->
+    <use href="#innerLiquid" fill="url(#innerShadow)"/>
+
+    <!-- Top refraction highlight (main glass catch) -->
+    <use href="#topHighlight" fill="url(#refractionTop)"/>
+
+    <!-- Side highlight for glass thickness illusion -->
+    <use href="#sideHighlight" fill="url(#frostedEdge)" opacity="0.6"/>
+
+    <!-- Caustic glow at bottom -->
+    <ellipse cx="256" cy="340" rx="120" ry="35" fill="url(#causticGlow)"/>
+
+    <!-- Caustic rays -->
+    <ellipse cx="256" cy="350" rx="140" ry="45" fill="url(#causticRays)" opacity="0.5"/>
+
+    <!-- Specular highlight dot (sharp glass reflection) -->
+    <ellipse cx="220" cy="150" rx="18" ry="12" fill="#ffffff" opacity="0.35"/>
+
+    <!-- Secondary specular highlight -->
+    <ellipse cx="300" cy="170" rx="10" ry="7" fill="#fff8e7" opacity="0.25"/>
+
+    <!-- Tiny sparkle at top tip -->
+    <polygon points="256,82 260,90 268,90 262,96 264,104 256,100 248,104 250,96 244,90 252,90"
+             fill="#ffffff" opacity="0.4"/>
+  </g>
+
+  <!-- "PDS" text mark inside the droplet (subtle, glass-etched) -->
+  <g opacity="0.12" transform="translate(256, 260)">
+    <text x="0" y="0" text-anchor="middle" dominant-baseline="middle"
+          font-family="JetBrains Mono, monospace" font-weight="700"
+          font-size="48" fill="#ffffff" letter-spacing="2">
+      PDS
+    </text>
+  </g>
 </svg>

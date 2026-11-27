@@ -29,7 +29,7 @@ Item {
         width: row.implicitWidth + 34
         height: 44
         radius: 22
-        color: Theme.surfaceHigh
+        color: Theme.surfaceAlt
         border.width: 1
         border.color: Theme.outline
 
@@ -50,7 +50,7 @@ Item {
                 width: 24
                 height: 24
                 radius: 12
-                color: Theme.alpha(Theme.accent, 0.16)
+                color: Theme.accentSoft
 
                 Text {
                     anchors.centerIn: parent

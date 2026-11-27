@@ -18,7 +18,9 @@ Rectangle {
     radius: small ? 9 : Theme.radiusBtn
     color: root._bg()
     border.width: root.variant === "outline" ? 1 : 0
-    border.color: Theme.outline
+    border.color: root.variant === "outline" ? (mouse.containsMouse ? Theme.accent : Theme.outline) : Theme.outline
+
+    Behavior on border.color { ColorAnimation { duration: Theme.anim } }
     opacity: root.clickable ? 1 : 0.45
     scale: mouse.pressed ? 0.97 : (mouse.containsMouse ? 1.015 : 1)
 
@@ -28,25 +30,25 @@ Rectangle {
     function _bg() {
         switch (root.variant) {
         case "filled":  return root.accentOverride
-        case "tonal":   return Theme.alpha(Theme.accent, 0.14)
+        case "tonal":   return Theme.accentSoft
         case "outline": return "transparent"
-        case "danger":  return Theme.alpha(Theme.danger, 0.14)
-        case "text":    return mouse.containsMouse ? Theme.alpha(Theme.text, 0.06) : "transparent"
-        case "ghost":   return mouse.containsMouse ? Theme.alpha(Theme.text, 0.07) : "transparent"
+        case "danger":  return Theme.roseSoft
+        case "text":    return mouse.containsMouse ? Theme.surfaceAlt : "transparent"
+        case "ghost":   return mouse.containsMouse ? Theme.surfaceAlt : "transparent"
         }
         return Theme.accent
     }
 
     function _fg() {
         switch (root.variant) {
-        case "filled":  return Theme.isLight(root.accentOverride) ? "#071014" : "#ffffff"
+        case "filled":  return Theme.isLight(root.accentOverride) ? Theme.accentInk : Theme.text
         case "tonal":   return root.accentOverride
         case "outline": return Theme.text
-        case "danger":  return Theme.danger
+        case "danger":  return Theme.rose
         case "text":
         case "ghost":   return mouse.containsMouse ? Theme.text : Theme.textDim
         }
-        return "#071014"
+        return Theme.accentInk
     }
 
     RowLayout {

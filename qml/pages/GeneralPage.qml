@@ -19,15 +19,50 @@ ScrollView {
         return i18n.text(key)
     }
 
+    function runEntranceAnim() {
+        var cards = [identityCard, presetsCard, projectCard]
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                card.opacity = 0
+                card.transform = [{ type: "Translate", y: 20 }]
+            }
+        }
+        // Stagger the entrance animations
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                entranceTimers[i].interval = i * 80
+                entranceTimers[i].target = card
+                entranceTimers[i].restart()
+            }
+        }
+    }
+
+    // Pre-create timers for stagger animation
+    property var entranceTimers: [
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page)
+    ]
+
+    Component.onCompleted: {
+        // Defer to ensure child items are initialized
+        var timer = Qt.createQmlObject('import QtQuick; Timer { interval: 0; running: true; repeat: false; onTriggered: page.runEntranceAnim() }', page, "deferTimer")
+    }
+
     ColumnLayout {
         width: page.availableWidth
         spacing: 16
 
         Card {
+            id: identityCard
             Layout.fillWidth: true
             title: page.t("identity.title")
             subtitle: page.t("identity.subtitle")
             icon: "\uf031"
+            opacity: 1
+            transform: []
 
             RowLayout {
                 Layout.fillWidth: true
@@ -68,10 +103,13 @@ ScrollView {
         }
 
         Card {
+            id: presetsCard
             Layout.fillWidth: true
             title: page.t("presets.title")
             subtitle: page.t("presets.subtitle")
             icon: "\uf0d0"
+            opacity: 1
+            transform: []
 
             GridLayout {
                 Layout.fillWidth: true
@@ -184,10 +222,13 @@ ScrollView {
         }
 
         Card {
+            id: projectCard
             Layout.fillWidth: true
             title: page.t("project.title")
             subtitle: page.t("project.subtitle")
             icon: "\uf0c7"
+            opacity: 1
+            transform: []
 
             RowLayout {
                 Layout.fillWidth: true

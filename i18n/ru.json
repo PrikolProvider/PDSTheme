@@ -193,7 +193,7 @@
   "export.projectHint": "Затем включите тему в Vesktop → Настройки → Темы.",
   "about.title": "О PDSTheme",
   "about.text": "Дружелюбная студия для создания CSS-тем Discord. Дизайньте визуально, смотрите результат в реальном времени и экспортируйте готовую тему.",
-  "about.version": "Версия 1.0.0",
+  "about.version": "Версия 1.8.0",
   "about.madeWith": "Сделано на Qt 6 и PySide6. Использует JetBrains Mono Nerd Font.",
   "about.license": "Лицензия MIT",
   "dialog.cancel": "Отмена",

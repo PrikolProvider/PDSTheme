@@ -10,6 +10,7 @@ Rectangle {
 
     property int currentPage: 0
     property string query: ""
+    property bool startEntrance: false
     signal navigate(int index)
     signal aboutRequested()
     signal exportRequested()
@@ -34,27 +35,35 @@ Rectangle {
         { key: "effects", icon: "\uf0d0" }
     ]
 
+    // Entrance animations - call runEntranceAnim() from parent after splash
+    function runEntranceAnim() {
+        titleAnim.start()
+        taglineAnim.start()
+        navAnim.start()
+    }
+
     implicitWidth: 292
-    color: "#0a0910"
+    color: Theme.bg
 
     Rectangle {
         anchors.right: parent.right
         width: 1
         height: parent.height
-        color: Theme.alpha(Theme.text, 0.045)
+        color: Theme.outlineSoft
     }
 
-    // Soft lavender wash in the top-left corner.
+    // Warm amber wash in the top-left corner.
     Rectangle {
-        width: 240
-        height: 240
-        x: -100
-        y: -120
-        radius: 120
-        color: Theme.alpha(Theme.accent, 0.075)
+        width: 280
+        height: 280
+        x: -120
+        y: -140
+        radius: 140
+        color: Theme.accentSoft
     }
 
     ColumnLayout {
+        id: sidebarLayout
         anchors.fill: parent
         anchors.leftMargin: 16
         anchors.rightMargin: 16
@@ -62,37 +71,124 @@ Rectangle {
         anchors.bottomMargin: 16
         spacing: 12
 
+        // Reusable timer for stagger animations
+        Timer {
+            id: staggerTimer
+            property var target: null
+            repeat: false
+            onTriggered: {
+                if (staggerTimer.target) {
+                    staggerTimer.target.transform = [{ type: "Translate", y: 0 }]
+                }
+            }
+        }
+
+        SequentialAnimation {
+            id: navAnim
+            running: false
+            ScriptAction {
+                script: {
+                    for (var i = 0; i < navColumn.children.length; i++) {
+                        var child = navColumn.children[i]
+                        if (child.opacity !== undefined) {
+                            child.opacity = 0
+                            child.transform = [{ type: "Translate", y: 10 }]
+                        }
+                    }
+                    staggerAnim.start()
+                }
+            }
+        }
+
+        SequentialAnimation {
+            id: staggerAnim
+            running: false
+            property int index: 0
+            property var items: [themeGroupLabel, studioGroupLabel, exportNavItem, aboutNavItem]
+            ScriptAction {
+                script: {
+                    var allItems = staggerAnim.items.concat()
+                    // Add NavItems from repeater
+                    for (var i = 0; i < navColumn.children.length; i++) {
+                        var child = navColumn.children[i]
+                        if (child.objectName === "NavItem" || (child.opacity !== undefined && child !== themeGroupLabel && child !== studioGroupLabel && child !== exportNavItem && child !== aboutNavItem)) {
+                            allItems.push(child)
+                        }
+                    }
+                    if (staggerAnim.index < allItems.length) {
+                        var child = allItems[staggerAnim.index]
+                        if (child && child.opacity !== undefined) {
+                            child.opacity = 1
+                            // Use the reusable timer with proper target
+                            staggerTimer.interval = staggerAnim.index * 50
+                            staggerTimer.target = child
+                            staggerTimer.restart()
+                        }
+                        staggerAnim.index++
+                        staggerAnim.restart()
+                    }
+                }
+            }
+            PauseAnimation { duration: 50 }
+        }
+
         // ------------------------------------------------------------ brand
         RowLayout {
             Layout.fillWidth: true
             Layout.preferredHeight: 46
             spacing: 11
 
-            Rectangle {
+            Image {
+                id: brandLogo
                 width: 40
                 height: 40
-                radius: 13
-                gradient: Gradient {
-                    GradientStop { position: 0; color: "#dfc7ff" }
-                    GradientStop { position: 1; color: "#8b5cf6" }
-                }
+                source: "../assets/icon.svg"
+                sourceSize.width: 80
+                sourceSize.height: 80
+                smooth: true
+                antialiasing: true
+                mipmap: true
 
-                RectangularShadow {
-                    anchors.fill: parent
-                    radius: parent.radius
-                    blur: 24
-                    color: Theme.alpha(Theme.accent, 0.45)
-                    offset.y: 6
+                transform: [
+                    Scale { id: logoScale; xScale: 1; yScale: 1 }
+                ]
+
+                // Glow rectangle behind logo
+                Rectangle {
+                    id: logoGlow
+                    anchors.centerIn: parent
+                    width: 48
+                    height: 48
+                    radius: 16
+                    color: Theme.alpha(Theme.amber, 0.25)
+                    opacity: 0
+                    Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+                    Behavior on radius { NumberAnimation { duration: 1200; easing.type: Easing.InOutSine } }
                     z: -1
                 }
 
-                Text {
-                    anchors.centerIn: parent
-                    text: "P"
-                    color: Theme.accentInk
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 19
-                    font.weight: Font.Bold
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -8
+                    hoverEnabled: true
+                    onEntered: {
+                        logoGlow.opacity = 1
+                        logoScale.xScale = 1.05
+                        logoScale.yScale = 1.05
+                        glowPulse.start()
+                    }
+                    onExited: {
+                        logoGlow.opacity = 0
+                        logoScale.xScale = 1
+                        logoScale.yScale = 1
+                    }
+                }
+
+                SequentialAnimation {
+                    id: glowPulse
+                    running: false
+                    NumberAnimation { target: logoGlow; property: "opacity"; from: 0.25; to: 0.45; duration: 1200; easing.type: Easing.InOutSine; loops: Animation.Infinite }
+                    NumberAnimation { target: logoGlow; property: "radius"; from: 16; to: 20; duration: 1200; easing.type: Easing.InOutSine; loops: Animation.Infinite }
                 }
             }
 
@@ -101,20 +197,26 @@ Rectangle {
                 spacing: 1
 
                 Text {
+                    id: brandTitle
                     text: "PDSTheme"
                     color: Theme.text
                     font.family: Theme.fontFamily
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
                     font.letterSpacing: 0.2
+                    opacity: 1
+                    transform: Translate { id: brandTitleTranslate; y: 0 }
                 }
 
                 Text {
+                    id: brandTagline
                     text: root.t("app.tagline")
                     color: Theme.textFaint
                     font.family: Theme.fontFamily
                     font.pixelSize: 10
                     elide: Text.ElideRight
+                    opacity: 1
+                    transform: Translate { id: brandTaglineTranslate; y: 0 }
                 }
             }
         }
@@ -124,9 +226,9 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 40
             radius: 12
-            color: Theme.alpha(Theme.text, 0.045)
+            color: Theme.bgSoft
             border.width: 1
-            border.color: searchField.activeFocus ? Theme.alpha(Theme.accent, 0.55) : Theme.alpha(Theme.text, 0.06)
+            border.color: searchField.activeFocus ? Theme.accent : Theme.outlineSoft
 
             Behavior on border.color { ColorAnimation { duration: Theme.anim } }
 
@@ -190,6 +292,7 @@ Rectangle {
                 spacing: 5
 
                 Text {
+                    id: themeGroupLabel
                     Layout.leftMargin: 4
                     Layout.topMargin: 4
                     Layout.bottomMargin: 3
@@ -199,6 +302,8 @@ Rectangle {
                     font.pixelSize: 9
                     font.letterSpacing: 1.2
                     font.weight: Font.DemiBold
+                    opacity: 0
+                    transform: Translate { y: 8 }
                 }
 
                 Repeater {
@@ -219,6 +324,7 @@ Rectangle {
                 }
 
                 Text {
+                    id: studioGroupLabel
                     Layout.leftMargin: 4
                     Layout.topMargin: 14
                     Layout.bottomMargin: 3
@@ -228,20 +334,28 @@ Rectangle {
                     font.pixelSize: 9
                     font.letterSpacing: 1.2
                     font.weight: Font.DemiBold
+                    opacity: 0
+                    transform: Translate { y: 8 }
                 }
 
                 NavItem {
+                    id: exportNavItem
                     Layout.fillWidth: true
                     label: root.t("top.export")
                     icon: "\uf019"
                     onClicked: root.exportRequested()
+                    opacity: 0
+                    transform: Translate { y: 8 }
                 }
 
                 NavItem {
+                    id: aboutNavItem
                     Layout.fillWidth: true
                     label: root.t("sidebar.about")
                     icon: "\uf05a"
                     onClicked: root.aboutRequested()
+                    opacity: 0
+                    transform: Translate { y: 8 }
                 }
 
                 Text {
@@ -267,7 +381,7 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Theme.alpha(Theme.text, 0.055)
+            color: Theme.outlineSoft
         }
 
         RowLayout {
@@ -278,7 +392,7 @@ Rectangle {
                 width: 28
                 height: 28
                 radius: 9
-                color: Theme.alpha(Theme.accent, 0.12)
+                color: Theme.accentSoft
 
                 Text {
                     anchors.centerIn: parent
@@ -332,9 +446,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 34
                 radius: 10
-                color: langMouse.containsMouse ? Theme.alpha(Theme.text, 0.06) : "transparent"
+                color: langMouse.containsMouse ? Theme.surface : Theme.surface
                 border.width: 1
-                border.color: langMouse.containsMouse ? Theme.alpha(Theme.accent, 0.30) : Theme.alpha(Theme.text, 0.06)
+                border.color: langMouse.containsMouse ? Theme.accent : Theme.surface
 
                 Behavior on color { ColorAnimation { duration: Theme.anim } }
                 Behavior on border.color { ColorAnimation { duration: Theme.anim } }
@@ -354,7 +468,7 @@ Rectangle {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: i18n.lang === "ru" ? "Русский" : "English"
-                        color: Theme.textDim
+                        color: Theme.text
                         font.family: Theme.fontFamily
                         font.pixelSize: 10
                     }
@@ -376,13 +490,13 @@ Rectangle {
                 Layout.preferredWidth: 34
                 Layout.preferredHeight: 34
                 radius: 10
-                color: verMouse.containsMouse ? Theme.alpha(Theme.text, 0.06) : "transparent"
+                color: verMouse.containsMouse ? Theme.surface : Theme.surface
                 border.width: 1
-                border.color: Theme.alpha(Theme.text, 0.06)
+                border.color: Theme.surface
 
                 Text {
                     anchors.centerIn: parent
-                    text: "v1.0"
+                    text: "v1.8"
                     color: Theme.textFaint
                     font.family: Theme.fontFamily
                     font.pixelSize: 9

@@ -14,7 +14,7 @@ Rectangle {
     implicitWidth: 300
     implicitHeight: segmentHeight + 8
     radius: Theme.radiusBtn + 3
-    color: Theme.bgSoft
+    color: Theme.surface
     border.width: 1
     border.color: Theme.outline
 
@@ -37,9 +37,9 @@ Rectangle {
             height: track.height
             x: root._index() * width
             radius: Theme.radiusBtn
-            color: Theme.alpha(Theme.accent, 0.16)
+            color: Theme.accentSoft
             border.width: 1
-            border.color: Theme.alpha(Theme.accent, 0.30)
+            border.color: Theme.alpha(Theme.accent, 0.35)
 
             Behavior on x { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
             Behavior on width { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
@@ -65,7 +65,7 @@ Rectangle {
                         anchors.margins: 2
                         radius: Theme.radiusBtn - 2
                         color: cellMouse.containsMouse && !cell.active
-                               ? Theme.alpha(Theme.text, 0.05) : "transparent"
+                               ? Theme.surfaceAlt : "transparent"
                         Behavior on color { ColorAnimation { duration: Theme.anim } }
                     }
 

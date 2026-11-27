@@ -14,16 +14,18 @@ Item {
     implicitHeight: 44
     implicitWidth: 240
     height: 44
+    opacity: 1
+    transform: []
 
     Rectangle {
         id: pill
         anchors.fill: parent
         radius: 13
         color: root.active
-               ? Theme.alpha(Theme.accent, 0.14)
-               : (mouse.containsMouse ? Theme.alpha(Theme.text, 0.045) : "transparent")
+               ? Theme.accentSoft
+               : (mouse.containsMouse ? Theme.surface : "transparent")
         border.width: root.active ? 1 : 0
-        border.color: Theme.alpha(Theme.accent, 0.24)
+        border.color: Theme.alpha(Theme.accent, 0.3)
         scale: mouse.pressed ? 0.985 : 1
 
         Behavior on color { ColorAnimation { duration: Theme.anim } }
@@ -57,7 +59,7 @@ Item {
             width: 26
             height: 26
             radius: 8
-            color: root.active ? Theme.alpha(Theme.accent, 0.18) : Theme.alpha(Theme.text, 0.035)
+            color: root.active ? Theme.alpha(Theme.accent, 0.2) : Theme.surface
 
             Behavior on color { ColorAnimation { duration: Theme.anim } }
 

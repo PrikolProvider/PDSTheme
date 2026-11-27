@@ -16,6 +16,35 @@ ScrollView {
         return i18n.text(key)
     }
 
+    function runEntranceAnim() {
+        var cards = [glassCard, motionCard, cssCard]
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                card.opacity = 0
+                card.transform = [{ type: "Translate", y: 20 }]
+            }
+        }
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                entranceTimers[i].interval = i * 80
+                entranceTimers[i].target = card
+                entranceTimers[i].restart()
+            }
+        }
+    }
+
+    property var entranceTimers: [
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page)
+    ]
+
+    Component.onCompleted: {
+        var timer = Qt.createQmlObject('import QtQuick; Timer { interval: 0; running: true; repeat: false; onTriggered: page.runEntranceAnim() }', page, "deferTimer")
+    }
+
     readonly property var speedModel: [
         { value: "fast", label: t("speed.fast") },
         { value: "normal", label: t("speed.normal") },
@@ -27,10 +56,13 @@ ScrollView {
         spacing: 16
 
         Card {
+            id: glassCard
             Layout.fillWidth: true
             title: page.t("effects.glassTitle")
             subtitle: page.t("effects.glassSubtitle")
             icon: "\uf0e7"
+            opacity: 1
+            transform: []
 
             PdsSlider {
                 Layout.fillWidth: true
@@ -54,10 +86,13 @@ ScrollView {
         }
 
         Card {
+            id: motionCard
             Layout.fillWidth: true
             title: page.t("effects.motionTitle")
             subtitle: page.t("effects.motionSubtitle")
             icon: "\uf074"
+            opacity: 1
+            transform: []
 
             PdsCheckRow {
                 title: page.t("effects.hover")
@@ -89,10 +124,13 @@ ScrollView {
         }
 
         Card {
+            id: cssCard
             Layout.fillWidth: true
             title: page.t("effects.cssTitle")
             subtitle: page.t("effects.cssSubtitle")
             icon: "\uf121"
+            opacity: 1
+            transform: []
 
             PdsField {
                 Layout.fillWidth: true

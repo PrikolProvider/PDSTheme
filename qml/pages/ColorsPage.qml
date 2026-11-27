@@ -16,6 +16,34 @@ ScrollView {
         return i18n.text(key)
     }
 
+    function runEntranceAnim() {
+        var cards = [accentCard, surfaceCard]
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                card.opacity = 0
+                card.transform = [{ type: "Translate", y: 20 }]
+            }
+        }
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                entranceTimers[i].interval = i * 80
+                entranceTimers[i].target = card
+                entranceTimers[i].restart()
+            }
+        }
+    }
+
+    property var entranceTimers: [
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page)
+    ]
+
+    Component.onCompleted: {
+        var timer = Qt.createQmlObject('import QtQuick; Timer { interval: 0; running: true; repeat: false; onTriggered: page.runEntranceAnim() }', page, "deferTimer")
+    }
+
     readonly property var swatches: [
         "#2dd4bf", "#22d3ee", "#60a5fa", "#34d399",
         "#a3e635", "#fbbf24", "#fb7185", "#f87171",
@@ -27,10 +55,13 @@ ScrollView {
         spacing: 16
 
         Card {
+            id: accentCard
             Layout.fillWidth: true
             title: page.t("colors.accentTitle")
             subtitle: page.t("colors.accentSubtitle")
             icon: "\uf53f"
+            opacity: 1
+            transform: []
 
             ColorField {
                 Layout.fillWidth: true
@@ -59,7 +90,7 @@ ScrollView {
                 Layout.fillWidth: true
                 height: 92
                 radius: 14
-                color: Theme.bgSoft
+                color: Theme.surface
                 border.width: 1
                 border.color: Theme.outline
 
@@ -148,10 +179,13 @@ ScrollView {
         }
 
         Card {
+            id: surfaceCard
             Layout.fillWidth: true
             title: page.t("colors.surfaceTitle")
             subtitle: page.t("colors.surfaceSubtitle")
             icon: "\uf1fc"
+            opacity: 1
+            transform: []
 
             GridLayout {
                 Layout.fillWidth: true

@@ -13,16 +13,17 @@ except Exception:  # pragma: no cover - optional runtime dependency
     _QTMM = False
 
 SOUNDS = {
-    "click": 0.55,
-    "nav": 0.50,
+    "click": 0.45,
+    "nav": 0.40,
     "toggle_on": 0.50,
     "toggle_off": 0.45,
-    "select": 0.50,
+    "select": 0.40,
     "success": 0.55,
     "error": 0.55,
-    "swoosh": 0.35,
-    "tick": 0.30,
-    "magic": 0.50,
+    "swoosh": 0.30,
+    "tick": 0.25,
+    "magic": 0.55,
+    "startup": 0.50,
 }
 
 

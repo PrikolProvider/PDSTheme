@@ -37,7 +37,7 @@ Item {
         width: Math.min(root.cardWidth, root.width - 56)
         height: Math.min(root.height - 44, layout.implicitHeight + 44)
         radius: 22
-        color: Theme.surfaceHigh
+        color: Theme.surfaceAlt
         border.width: 1
         border.color: Theme.outline
         scale: root.open ? 1 : 0.965
@@ -71,9 +71,9 @@ Item {
                     width: 36
                     height: 36
                     radius: 11
-                    color: Theme.alpha(Theme.accent, 0.12)
+                    color: Theme.accentSoft
                     border.width: 1
-                    border.color: Theme.alpha(Theme.accent, 0.20)
+                    border.color: Theme.alpha(Theme.accent, 0.25)
 
                     Text {
                         anchors.centerIn: parent

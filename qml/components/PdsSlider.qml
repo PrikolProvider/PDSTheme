@@ -39,9 +39,9 @@ ColumnLayout {
             implicitWidth: valueText.implicitWidth + 16
             implicitHeight: 22
             radius: 7
-            color: Theme.alpha(Theme.accent, 0.10)
+            color: Theme.accentSoft
             border.width: 1
-            border.color: Theme.alpha(Theme.accent, 0.16)
+            border.color: Theme.alpha(Theme.accent, 0.2)
 
             Text {
                 id: valueText
@@ -71,7 +71,7 @@ ColumnLayout {
             width: slider.availableWidth
             height: 5
             radius: 3
-            color: Theme.outlineSoft
+            color: Theme.outline
 
             Rectangle {
                 width: slider.visualPosition * parent.width
@@ -88,9 +88,9 @@ ColumnLayout {
             width: 16
             height: 16
             radius: 8
-            color: Theme.text
+            color: Theme.accent
             border.width: 3
-            border.color: Theme.accent
+            border.color: Theme.text
             scale: slider.pressed ? 1.22 : (knobHover.hovered ? 1.1 : 1)
 
             Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }

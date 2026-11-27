@@ -13,7 +13,7 @@ Rectangle {
     radius: 8
     color: swatchColor
     border.width: active ? 2 : 1
-    border.color: active ? Theme.text : Theme.alpha("#ffffff", 0.18)
+    border.color: active ? Theme.accent : Theme.outlineSoft
     scale: mouse.containsMouse ? 1.14 : 1
 
     Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }

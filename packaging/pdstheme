@@ -1,0 +1,3 @@
+#!/bin/sh
+# Launcher installed by the .deb / .rpm / .pkg.tar.zst packages.
+exec /opt/pdstheme/PDSTheme "$@"

@@ -11,6 +11,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuick import QQuickWindow
 from PySide6.QtWidgets import QApplication
 
+from . import __version__
 from .backend import Backend
 from .i18n import I18n
 from .sound import SoundManager
@@ -40,7 +41,7 @@ def load_fonts(root: Path) -> str:
 def main() -> int:
     QApplication.setOrganizationName("PDSTheme")
     QApplication.setApplicationName("PDSTheme")
-    QApplication.setApplicationVersion("1.0.0")
+    QApplication.setApplicationVersion(__version__)
     QApplication.setHighDpiScaleFactorRoundingPolicy(
         Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
     )
@@ -78,6 +79,9 @@ def main() -> int:
     if not engine.rootObjects():
         print("PDSTheme: failed to create the QML window.", file=sys.stderr)
         return 1
+
+    if os.environ.get("PDS_SMOKE_TEST"):
+        QTimer.singleShot(1800, app.quit)
 
     i18n.languageChanged.connect(
         lambda: (settings.setValue("lang", i18n.lang), settings.sync())

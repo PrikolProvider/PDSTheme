@@ -193,7 +193,7 @@
   "export.projectHint": "Then enable the theme in Vesktop → Settings → Themes.",
   "about.title": "About PDSTheme",
   "about.text": "A friendly studio for building Discord CSS themes. Design visually, preview in real time, export a ready-to-use theme file.",
-  "about.version": "Version 1.0.0",
+  "about.version": "Version 1.8.0",
   "about.madeWith": "Built with Qt 6 and PySide6. Uses JetBrains Mono Nerd Font.",
   "about.license": "MIT License",
   "dialog.cancel": "Cancel",

@@ -27,10 +27,102 @@ ApplicationWindow {
     property bool previewCompact: false
     property real previewWidth: 720
     property bool exportAboutOpen: false
+    property real windowEntranceProgress: 0
+    property bool splashFinished: false
 
     readonly property var pageItems: [
         GeneralPage, TypographyPage, ColorsPage, BackgroundPage, ShapePage, EffectsPage
     ]
+
+    // Beautiful splash screen animation
+    Component.onCompleted: {
+        splashAnim.start()
+    }
+
+    SequentialAnimation {
+        id: splashAnim
+        running: false
+
+        // Phase 1: Logo appears on empty background
+        ScriptAction {
+            script: {
+                splashLogo.opacity = 1
+                splashLogoImg.transform[0].xScale = 0.6
+                splashLogoImg.transform[0].yScale = 0.6
+                splashTitle.opacity = 0
+                splashTitle.y = 20
+                sfx.play("startup")
+            }
+        }
+        ParallelAnimation {
+            NumberAnimation { target: splashLogoImg.transform[0]; property: "xScale"; from: 0.6; to: 1; duration: 600; easing.type: Easing.OutCubic }
+            NumberAnimation { target: splashLogoImg.transform[0]; property: "yScale"; from: 0.6; to: 1; duration: 600; easing.type: Easing.OutCubic }
+            NumberAnimation { target: splashLogo; property: "opacity"; from: 0; to: 1; duration: 400; easing.type: Easing.OutCubic }
+        }
+
+        // Phase 2: Title appears below logo
+        PauseAnimation { duration: 200 }
+        ScriptAction { script: { splashTitle.opacity = 1; splashTitle.y = 0 } }
+        NumberAnimation { target: splashTitle; property: "opacity"; from: 0; to: 1; duration: 400; easing.type: Easing.OutCubic }
+        NumberAnimation { target: splashTitle; property: "y"; from: 20; to: 0; duration: 500; easing.type: Easing.OutCubic }
+
+        // Phase 3: Hold for a moment
+        PauseAnimation { duration: 600 }
+
+        // Phase 4: Logo flies to sidebar position, title fades out
+        ScriptAction { script: { mainUI.opacity = 1 } }
+        ParallelAnimation {
+            // Logo flies to top-left
+            NumberAnimation { target: splashLogo; property: "x"; to: 24; duration: 700; easing.type: Easing.InOutCubic }
+            NumberAnimation { target: splashLogo; property: "y"; to: 20; duration: 700; easing.type: Easing.InOutCubic }
+            NumberAnimation { target: splashLogoImg.transform[0]; property: "xScale"; to: 0.25; duration: 700; easing.type: Easing.InOutCubic }
+            NumberAnimation { target: splashLogoImg.transform[0]; property: "yScale"; to: 0.25; duration: 700; easing.type: Easing.InOutCubic }
+            // Title fades out
+            NumberAnimation { target: splashTitle; property: "opacity"; to: 0; duration: 300; easing.type: Easing.InCubic }
+            // Main UI fades in
+            NumberAnimation { target: mainUI; property: "opacity"; from: 0; to: 1; duration: 500; easing.type: Easing.OutCubic }
+        }
+
+        // Phase 5: Cleanup splash, start entrance animations
+        ScriptAction {
+            script: {
+                splashScreen.visible = false
+                splashScreen.opacity = 0
+                window.splashFinished = true
+                windowEntranceAnim.start()
+                entranceTimer.start()
+            }
+        }
+    }
+
+    Timer {
+        id: entranceTimer
+        interval: 400
+        repeat: false
+        onTriggered: {
+            // Loader handles page creation automatically - no manual createObject needed
+        }
+    }
+
+    SequentialAnimation {
+        id: windowEntranceAnim
+        running: false
+
+        // Animate sidebar (sidebar already has logo in place)
+        PauseAnimation { duration: 100 }
+        ScriptAction { script: { sidebar.opacity = 1; sidebar.transform[0].x = 0; sidebar.startEntrance = true } }
+
+        // Animate content column (staggered)
+        PauseAnimation { duration: 100 }
+        ScriptAction { script: { contentColumn.opacity = 1; contentColumn.transform[0].y = 0 } }
+
+        // Animate preview wrap (staggered)
+        PauseAnimation { duration: 150 }
+        ScriptAction { script: { if (window.previewOpen) { previewWrap.opacity = 1; previewWrap.scale = 1; previewWrap.transform[0].x = 0 } } }
+
+        // Progress for staggered content
+        PropertyAction { target: window; property: "windowEntranceProgress"; value: 1 }
+    }
 
     function pageTitle(index) {
         switch (index) {
@@ -81,27 +173,103 @@ ApplicationWindow {
         color: Theme.bg
     }
 
+    // Subtle warm glow top-left
     Rectangle {
-        width: 620
-        height: 620
-        x: -260
-        y: -300
-        radius: 310
-        color: Theme.alpha(Theme.accent, 0.065)
+        width: 480
+        height: 480
+        x: -200
+        y: -200
+        radius: 240
+        color: Theme.alpha(Theme.accent, 0.035)
     }
 
+    // Subtle warm glow bottom-right
     Rectangle {
-        width: 520
-        height: 520
+        width: 420
+        height: 420
         anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.rightMargin: -180
-        anchors.topMargin: -240
-        radius: 260
-        color: Theme.alpha(Theme.accentDeep, 0.05)
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: -160
+        anchors.bottomMargin: -160
+        radius: 210
+        color: Theme.alpha(Theme.accent, 0.025)
     }
 
-    ColumnLayout {
+    // ============================================================ SPLASH SCREEN
+    Item {
+        id: splashScreen
+        anchors.fill: parent
+        visible: !window.splashFinished
+        opacity: 1
+        z: 1000
+
+        Rectangle {
+            anchors.fill: parent
+            color: Theme.bg
+        }
+
+        // Centered logo - NEW LIQUID GLASS ICON
+        Item {
+            id: splashLogo
+            x: parent.width / 2 - 80
+            y: parent.height / 2 - 80
+            width: 160
+            height: 160
+
+            Image {
+                id: splashLogoImg
+                anchors.fill: parent
+                source: "../assets/icon.svg"
+                sourceSize.width: 320
+                sourceSize.height: 320
+                smooth: true
+                antialiasing: true
+                mipmap: true
+                fillMode: Image.PreserveAspectFit
+
+                transformOrigin: Item.Center
+                transform: [
+                    Scale { id: splashLogoScale; xScale: 0.6; yScale: 0.6 },
+                    Translate { id: splashLogoTranslate; x: 0; y: 0 }
+                ]
+
+                // Subtle glow behind logo on splash
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.margins: -25
+                    radius: 50
+                    color: Theme.alpha(Theme.amber, 0.25)
+                    opacity: 0
+                    z: -1
+                    Behavior on opacity { NumberAnimation { duration: 600; easing.type: Easing.OutCubic } }
+                }
+            }
+        }
+
+        // Title at BOTTOM of screen (not below logo)
+        Text {
+            id: splashTitle
+            x: parent.width / 2 - 180
+            y: parent.height - 80
+            width: 360
+            text: "PDSTheme"
+            color: Theme.text
+            font.family: Theme.fontFamily
+            font.pixelSize: 32
+            font.weight: Font.DemiBold
+            horizontalAlignment: Text.AlignHCenter
+            opacity: 0
+        }
+    }
+
+    // ============================================================ MAIN UI WRAPPER
+    Item {
+        id: mainUI
+        anchors.fill: parent
+        opacity: 0
+        z: 100
+
+        ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
@@ -140,7 +308,7 @@ ApplicationWindow {
                 Rectangle {
                     Layout.preferredWidth: 1
                     Layout.preferredHeight: 14
-                    color: Theme.alpha(Theme.text, 0.12)
+                    color: Theme.outlineSoft
                 }
 
                 Text {
@@ -202,6 +370,7 @@ ApplicationWindow {
             spacing: 0
 
             Sidebar {
+                id: sidebar
                 Layout.fillHeight: true
                 currentPage: window.currentPage
                 onNavigate: function(index) { window.currentPage = index }
@@ -215,9 +384,19 @@ ApplicationWindow {
                     sfx.play("click")
                     window.openExport()
                 }
+                opacity: 0
+                transform: [
+                    Translate {
+                        id: sidebarTranslate
+                        x: -40
+                        Behavior on x { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
+                    }
+                ]
+                Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
             }
 
             ColumnLayout {
+                id: contentColumn
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.leftMargin: 28
@@ -225,9 +404,19 @@ ApplicationWindow {
                 Layout.topMargin: 10
                 Layout.bottomMargin: 22
                 spacing: 14
+                opacity: 0
+                transform: [
+                    Translate {
+                        id: contentTranslate
+                        y: 30
+                        Behavior on y { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
+                    }
+                ]
+                Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
 
                 // header ----------------------------------------------
                 RowLayout {
+                    id: headerRow
                     Layout.fillWidth: true
                     Layout.preferredHeight: 62
                     spacing: 14
@@ -243,9 +432,9 @@ ApplicationWindow {
                                 Layout.preferredWidth: 26
                                 Layout.preferredHeight: 18
                                 radius: 6
-                                color: Theme.alpha(Theme.accent, 0.12)
+                                color: Theme.accentSoft
                                 border.width: 1
-                                border.color: Theme.alpha(Theme.accent, 0.20)
+                                border.color: Theme.alpha(Theme.accent, 0.25)
 
                                 Text {
                                     anchors.centerIn: parent
@@ -317,34 +506,29 @@ ApplicationWindow {
                         Layout.fillHeight: true
                         clip: true
 
-                        Repeater {
-                            model: [
-                                { comp: generalComp },
-                                { comp: typoComp },
-                                { comp: colorsComp },
-                                { comp: bgComp },
-                                { comp: shapeComp },
-                                { comp: effectsComp }
-                            ]
+                        property int previousPage: 0
+                        property bool transitioning: false
 
-                            delegate: Loader {
-                                required property var modelData
-                                required property int index
-                                anchors.fill: parent
-                                sourceComponent: modelData.comp
-                                active: true
-                                visible: window.currentPage === index
-                                opacity: visible ? 1 : 0
-                                scale: visible ? 1 : 0.99
+                        Connections {
+                            target: window
+                            function onCurrentPageChanged() { pageHost.previousPage = window.currentPage }
+                        }
 
-                                transform: Translate {
-                                    y: parent.visible ? 0 : 10
-
-                                    Behavior on y { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+                        // Single loader that switches pages - no overlap possible
+                        Loader {
+                            id: pageLoader
+                            anchors.fill: parent
+                            sourceComponent: window.currentPage === 0 ? generalComp
+                                : window.currentPage === 1 ? typoComp
+                                : window.currentPage === 2 ? colorsComp
+                                : window.currentPage === 3 ? bgComp
+                                : window.currentPage === 4 ? shapeComp
+                                : effectsComp
+                            active: true
+                            onStatusChanged: {
+                                if (status === Loader.Ready) {
+                                    item?.runEntranceAnim?.()
                                 }
-
-                                Behavior on opacity { NumberAnimation { duration: 190; easing.type: Easing.OutCubic } }
-                                Behavior on scale { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
                             }
                         }
 
@@ -370,7 +554,7 @@ ApplicationWindow {
                             radius: 2
                             color: splitMouse.containsMouse || splitMouse.pressed
                                    ? Theme.accent
-                                   : Theme.alpha(Theme.text, 0.10)
+                                   : Theme.outlineSoft
 
                             Behavior on color { ColorAnimation { duration: Theme.animFast } }
                         }
@@ -394,8 +578,19 @@ ApplicationWindow {
                         Layout.maximumWidth: window.previewOpen ? 980 : 0
                         Layout.fillHeight: true
                         clip: true
+                        opacity: 0
+                        scale: 0.98
+                        transform: [
+                            Translate {
+                                id: previewTranslate
+                                x: 30
+                                Behavior on x { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
+                            }
+                        ]
 
-                        Behavior on Layout.preferredWidth { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+                        Behavior on Layout.preferredWidth { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
+                        Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+                        Behavior on scale { NumberAnimation { duration: 280; easing.type: Easing.OutCubic } }
 
                         PreviewPanel {
                             anchors.fill: parent
@@ -406,7 +601,7 @@ ApplicationWindow {
                 }
             }
         }
-    }
+    } // end mainUI
 
     // ------------------------------------------------------------- shortcuts
     Shortcut {
@@ -503,7 +698,7 @@ ApplicationWindow {
                     Layout.preferredWidth: 26
                     Layout.preferredHeight: 18
                     radius: 6
-                    color: Theme.alpha(Theme.accent, 0.12)
+                    color: Theme.accentSoft
 
                     Text {
                         anchors.centerIn: parent
@@ -594,7 +789,7 @@ ApplicationWindow {
                     width: 6
                     height: 6
                     radius: 3
-                    color: Theme.accent
+                    color: Theme.amber
                 }
 
                 Text {
@@ -734,3 +929,4 @@ ApplicationWindow {
         }
     }
 }
+} // end ApplicationWindow

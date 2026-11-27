@@ -39,9 +39,9 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 42
         radius: Theme.radiusField
-        color: Theme.bgSoft
+        color: Theme.surface
         border.width: 1
-        border.color: hexField.activeFocus ? Theme.accent : Theme.outline
+        border.color: hexField.activeFocus ? Theme.accent : Theme.outlineSoft
 
         Behavior on border.color { ColorAnimation { duration: Theme.anim } }
 
@@ -76,7 +76,7 @@ ColumnLayout {
                 placeholderTextColor: Theme.textFaint
                 font.family: Theme.fontFamily
                 font.pixelSize: 12
-                selectionColor: Theme.alpha(Theme.accent, 0.35)
+                selectionColor: Theme.alpha(Theme.accent, 0.3)
                 selectedTextColor: Theme.text
                 background: null
                 inputMethodHints: Qt.ImhNoAutoUppercase
@@ -103,14 +103,14 @@ ColumnLayout {
                 width: 26
                 height: 26
                 radius: 8
-                color: pickMouse.containsMouse ? Theme.alpha(Theme.accent, 0.14) : "transparent"
+                color: pickMouse.containsMouse ? Theme.accentSoft : "transparent"
 
                 Behavior on color { ColorAnimation { duration: 120 } }
 
                 Text {
                     anchors.centerIn: parent
                     text: "\uf53f"
-                    color: pickMouse.containsMouse ? Theme.accent : Theme.textDim
+                    color: pickMouse.containsMouse ? Theme.accent : Theme.textFaint
                     font.family: Theme.fontFamily
                     font.pixelSize: 13
                 }

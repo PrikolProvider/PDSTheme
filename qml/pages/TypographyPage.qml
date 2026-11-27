@@ -16,6 +16,35 @@ ScrollView {
         return i18n.text(key)
     }
 
+    function runEntranceAnim() {
+        var cards = [fontCard, sampleCard, sizeCard]
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                card.opacity = 0
+                card.transform = [{ type: "Translate", y: 20 }]
+            }
+        }
+        for (var i = 0; i < cards.length; i++) {
+            var card = cards[i]
+            if (card) {
+                entranceTimers[i].interval = i * 80
+                entranceTimers[i].target = card
+                entranceTimers[i].restart()
+            }
+        }
+    }
+
+    property var entranceTimers: [
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page),
+        Qt.createQmlObject('import QtQuick; Timer { property Item target; repeat: false; onTriggered: { target.opacity = 1; target.transform = [{ type: "Translate", y: 0 }] } }', page)
+    ]
+
+    Component.onCompleted: {
+        var timer = Qt.createQmlObject('import QtQuick; Timer { interval: 0; running: true; repeat: false; onTriggered: page.runEntranceAnim() }', page, "deferTimer")
+    }
+
     readonly property var weightModel: [
         { value: "300", label: t("typo.weightLight") },
         { value: "400", label: t("typo.weightRegular") },
@@ -29,10 +58,13 @@ ScrollView {
         spacing: 16
 
         Card {
+            id: fontCard
             Layout.fillWidth: true
             title: page.t("typo.fontTitle")
             subtitle: page.t("typo.fontSubtitle")
             icon: "\uf031"
+            opacity: 1
+            transform: []
 
             PdsSelect {
                 Layout.fillWidth: true
@@ -70,15 +102,18 @@ ScrollView {
         }
 
         Card {
+            id: sampleCard
             Layout.fillWidth: true
             title: page.t("typo.sample")
             icon: "\uf1fc"
+            opacity: 1
+            transform: []
 
             Rectangle {
                 Layout.fillWidth: true
                 height: 112
                 radius: 14
-                color: Theme.bgSoft
+                color: Theme.surface
                 border.width: 1
                 border.color: Theme.outline
 
@@ -112,10 +147,13 @@ ScrollView {
         }
 
         Card {
+            id: sizeCard
             Layout.fillWidth: true
             title: page.t("typo.sizeTitle")
             subtitle: page.t("typo.sizeSubtitle")
             icon: "\uf034"
+            opacity: 1
+            transform: []
 
             PdsSlider {
                 Layout.fillWidth: true

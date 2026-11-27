@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=PDSTheme
+GenericName=Discord Theme Studio
+Comment=Design, preview and export Discord themes
+Exec=pdstheme %U
+Icon=pdstheme
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=discord;theme;css;vencord;vesktop;pdstheme;
+StartupWMClass=PDSTheme
+StartupNotify=true

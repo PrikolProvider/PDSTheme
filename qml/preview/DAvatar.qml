@@ -8,7 +8,7 @@ Item {
     property color tint: Theme.accent
     property int avatarSize: 36
     property bool online: true
-    property bool showStatus: true
+    property bool showStatus: false
     property color statusTint: Theme.green
 
     width: avatarSize

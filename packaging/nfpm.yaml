@@ -1,0 +1,31 @@
+# nfpm recipe — builds .deb, .rpm, .apk and Arch .pkg.tar.zst from the
+# PyInstaller onedir bundle. VERSION is provided by the environment.
+name: pdstheme
+arch: amd64
+platform: linux
+version: ${VERSION}
+section: graphics
+priority: optional
+maintainer: PrikolProvider <https://github.com/PrikolProvider>
+vendor: PDSTheme
+homepage: https://github.com/PrikolProvider/PDSTheme
+license: MIT
+description: |
+  PDSTheme — visual Discord theme studio.
+  Design colours, typography, shapes and effects with a live Discord preview,
+  then export a ready-to-use Vencord / Vesktop CSS theme.
+provides:
+  - pdstheme
+contents:
+  - src: build/dist/PDSTheme
+    dst: /opt/pdstheme
+  - src: packaging/pdstheme
+    dst: /usr/bin/pdstheme
+    file_info:
+      mode: 0755
+  - src: packaging/pdstheme.desktop
+    dst: /usr/share/applications/pdstheme.desktop
+  - src: packaging/icons/hicolor
+    dst: /usr/share/icons/hicolor
+  - src: LICENSE
+    dst: /usr/share/licenses/pdstheme/LICENSE

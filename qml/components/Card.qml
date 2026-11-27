@@ -14,16 +14,16 @@ Rectangle {
 
     implicitHeight: column.implicitHeight + 40
     radius: Theme.radiusCard
-    color: Theme.alpha(Theme.surface, 0.94)
+    color: Theme.surface
     border.width: 1
-    border.color: Theme.outlineSoft
+    border.color: Theme.outline
 
     RectangularShadow {
         anchors.fill: parent
         radius: root.radius
         blur: 20
         spread: 0
-        color: "#44000000"
+        color: "#33000000"
         offset.y: 8
         z: -1
     }
@@ -45,9 +45,9 @@ Rectangle {
                 width: 34
                 height: 34
                 radius: 10
-                color: Theme.alpha(Theme.accent, 0.10)
+                color: Theme.accentSoft
                 border.width: 1
-                border.color: Theme.alpha(Theme.accent, 0.16)
+                border.color: Theme.alpha(Theme.accent, 0.2)
 
                 Text {
                     anchors.centerIn: parent
