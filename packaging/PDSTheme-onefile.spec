@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_submodules
 
-APP_ROOT = Path(SPECPATH).resolve().parent.parent  # noqa: F821 — injected by PyInstaller
+APP_ROOT = Path(SPECPATH).resolve().parent  # noqa: F821 — injected by PyInstaller
 
 
 def hidden_qt_modules() -> list[str]:
