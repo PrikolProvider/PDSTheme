@@ -19,7 +19,12 @@ from .sound import SoundManager
 
 def app_root() -> Path:
     if getattr(sys, "frozen", False):
-        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+        base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+        # PyInstaller onedir (6.x+) places data files in _internal/
+        internal = base / "_internal"
+        if internal.is_dir():
+            return internal
+        return base
     return Path(__file__).resolve().parent.parent
 
 
